@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #061626;
+  --color-navy-900: #0a2239;
+  --color-navy-800: #113252;
+  --color-navy-700: #1a4770;
+  --color-teal-700: #096c77;
+  --color-teal-600: #0e8f9d;
+  --color-teal-500: #17b2c2;
+  --color-teal-100: #e0f5f7;
+  --color-gold-600: #d9970f;
+  --color-gold-500: #f5b324;
+  --color-gold-400: #ffca4b;
+  --color-gold-100: #fef6df;
+  --color-surface: #f4f7f9;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #1da851;
+}
+
+:root {
+  --bg-primary: #ffffff;
+  --bg-soft: #f4f7f9;
+  --text-primary: #0a2239;
+  --text-muted: #475569;
+  --border-subtle: #e2e8f0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(6, 22, 38, 0.88);
+  backdrop-filter: blur(6px);
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+:where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #f5b324;
+  outline-offset: 2px;
+}
+
+.industrial-grid {
+  background-image:
+    linear-gradient(to right, rgba(14, 143, 157, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 143, 157, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@keyframes whatsapp-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.whatsapp-pulse {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: whatsapp-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+}
+
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: #dc2626;
+}
